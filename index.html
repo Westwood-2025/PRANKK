@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Love Calculator ❤</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      background: pink; 
+      padding: 50px;
+    }
+    .box {
+      background: white; 
+      padding: 30px; 
+      border-radius: 15px; 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2); 
+      display: inline-block;
+    }
+    input {
+      padding: 10px; 
+      margin: 10px; 
+      border: 1px solid #ccc; 
+      border-radius: 8px;
+      width: 80%;
+    }
+    button {
+      padding: 10px 20px; 
+      border: none; 
+      background: red; 
+      color: white; 
+      font-size: 16px; 
+      border-radius: 8px; 
+      cursor: pointer;
+    }
+    button:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>❤ Love Calculator ❤</h2>
+    <form id="prankForm">
+      <input type="text" name="name" placeholder="Your Name" required><br>
+      <input type="text" name="crush" placeholder="Your Crush" required><br>
+      <button type="submit">Calculate</button>
+    </form>
+  </div>
+
+  <script>
+    // 🔗 Replace with your Google Apps Script URL
+    const scriptURL = "https://script.google.com/macros/s/AKfycbxMiQdwn9cbviMHEgpF-i5dNrmps7yB7depuzvTua9_mcDB1O2B_LZNycmSk3J_uL8TFQ/exec"; 
+    const form = document.getElementById("prankForm");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const formData = new FormData(form);
+
+      fetch(scriptURL, { method: "POST", body: formData })
+        .then(() => window.location.href = "fooled.html")
+        .catch(err => alert("Something went wrong! " + err));
+    });
+  </script>
+</body>
+</html>
